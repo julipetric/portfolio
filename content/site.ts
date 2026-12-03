@@ -279,7 +279,7 @@ export const site: Site = {
             heading: "What the demo does",
             paragraphs: [
               "Two knobs change the tempo, from 50% to 125%, and the pitch, from −12 to +12 semitones. It also has presets, such as “Practice”.",
-              "The page draws the original and the processed waveforms, colored by frequency, and a live spectrum while the audio plays. The sample track is “Maple Leaf Rag” by Scott Joplin, performed by the US Air Force Strolling Strings. It is in the public domain.",
+              "The page draws the original and the processed waveforms, colored by frequency, and a live spectrum while the audio plays. The sample track is “Maple Leaf Rag” by Scott Joplin, played by the U.S. Air Force Band Strolling Strings. It is in the public domain.",
             ],
           },
           {

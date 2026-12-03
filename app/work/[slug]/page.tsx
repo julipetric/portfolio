@@ -26,6 +26,7 @@ export async function generateMetadata({
   const study = site.work.cases.find((c) => c.slug === slug);
   if (!study) return {};
   const url = `/work/${study.slug}`;
+  const imageAlt = `${study.title} — ${site.name}`;
   return {
     title: study.seo.title,
     description: study.seo.description,
@@ -37,11 +38,13 @@ export async function generateMetadata({
       description: study.seo.description,
       url,
       locale: "en_US",
+      images: [{ url: `${url}/opengraph-image`, width: 1200, height: 630, alt: imageAlt }],
     },
     twitter: {
       card: "summary_large_image",
       title: study.seo.title,
       description: study.seo.description,
+      images: [{ url: `${url}/twitter-image`, width: 1200, height: 630, alt: imageAlt }],
     },
   };
 }

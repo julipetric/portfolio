@@ -2,13 +2,16 @@
   "buildCommand": "npm run build",
   "headers": [
     {
-      "source": "/(opengraph-image|twitter-image|apple-icon|work/:slug/opengraph-image|work/:slug/twitter-image)",
-      "headers": [
-        {
-          "key": "Content-Type",
-          "value": "image/png"
-        }
-      ]
+      "source": "/(opengraph-image|twitter-image)",
+      "headers": [{ "key": "Content-Type", "value": "image/png" }]
+    },
+    {
+      "source": "/work/:slug/opengraph-image",
+      "headers": [{ "key": "Content-Type", "value": "image/png" }]
+    },
+    {
+      "source": "/work/:slug/twitter-image",
+      "headers": [{ "key": "Content-Type", "value": "image/png" }]
     }
   ]
 }

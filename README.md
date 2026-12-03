@@ -28,7 +28,7 @@ All user-facing text, numbers and links live in `content/site.ts`, typed by `con
 
 ## Structure
 
-Each case study is its own route, `/work/<slug>`, rather than a section or modal on the home page:
+Each case study is its own route, `/work/<slug>`, so that:
 
 - each case is a shareable URL with its own title, description and Open Graph image;
 - pages work without JavaScript;
