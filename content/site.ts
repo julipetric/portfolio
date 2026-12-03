@@ -233,19 +233,21 @@ export const site: Site = {
       {
         slug: "pitch-shifter",
         kind: "Demo",
-        title: "Pitch-shifter demo",
+        title: "Pitch Shifter",
         summary:
-          "A demo that changes the tempo and pitch of a track in real time. A .NET service processes the audio and streams it back while it’s still encoding.",
+          "A pitch and tempo shifter that runs in the browser, with a color-coded live spectrum and Pitch Match, a small ear-training game built on it.",
         role: "Built it end to end",
         stack: [
+          "Angular 22",
+          "TypeScript",
+          "Web Audio API",
+          "AudioWorklet",
+          "Canvas 2D",
+          "Angular Material",
+          "RxJS",
           "ASP.NET Core (.NET 8)",
           "SoundTouch",
           "LAME",
-          "Angular 19",
-          "Angular Material",
-          "RxJS",
-          "WaveSurfer.js",
-          "Web Audio API",
           "Azure Static Web Apps",
           "Azure App Service",
           "GitHub Actions",
@@ -259,45 +261,85 @@ export const site: Site = {
         },
         secondaryLinks: [
           {
+            label: "Play Pitch Match",
+            href: "https://red-bay-079c0471e.4.azurestaticapps.net/play",
+          },
+          {
             label: "Code on GitHub",
             href: "https://github.com/julipetric/pitch-shifter-demo",
           },
         ],
         linkNote:
-          "The first request after a quiet spell can take about 20 seconds: the API runs on a free Azure plan and has to wake up.",
+          "Playback and the game run in the browser. Only “Download HQ” calls the API, which runs on a free Azure plan and can take about 20 seconds to wake up.",
         shots: [
           {
             file: "pitch-desktop-1",
-            alt: "The demo on desktop in a dark theme, mid-playback: live spectrum, original and processed waveforms, Tempo 75%, Pitch 0 st and six presets.",
+            alt: "The player on desktop with the Giant preset, an octave down: live spectrum, original and processed waveforms colored by frequency, knobs and presets.",
             width: 1440,
             height: 900,
             device: "desktop",
-            caption: "Desktop, mid-playback",
+            caption: "The player, an octave down",
+          },
+          {
+            file: "pitch-desktop-2",
+            alt: "Pitch Match on desktop after a Perfect round on Easy: confetti around the knob, 150 points and a meter comparing the target note with the chosen one.",
+            width: 1440,
+            height: 900,
+            device: "desktop",
+            caption: "Pitch Match, a perfect round",
           },
           {
             file: "pitch-mobile-1",
-            alt: "The demo on a phone: spectrum, original waveform, an empty processed-waveform placeholder, a play button and the top of the Tempo and Pitch knobs.",
+            alt: "The player on a phone, playing an octave down: live spectrum, original and processed waveforms, transport controls and the top of the two knobs.",
             width: 780,
             height: 1688,
             device: "mobile",
-            caption: "Mobile layout",
+            caption: "The player",
+          },
+          {
+            file: "pitch-mobile-2",
+            alt: "Pitch Match title screen on a phone: a short explanation, a selector with Easy, Medium and Hard, and a Start button.",
+            width: 780,
+            height: 1688,
+            device: "mobile",
+            caption: "Picking a difficulty",
+          },
+          {
+            file: "pitch-mobile-3",
+            alt: "Pitch Match result on a phone: Perfect, 150 points, the knob locked on C4 and a meter showing the note matches the target.",
+            width: 780,
+            height: 1688,
+            device: "mobile",
+            caption: "A round result",
           },
         ],
         sections: [
           {
             heading: "What the demo does",
             paragraphs: [
-              "Two knobs change the tempo, from 50% to 125%, and the pitch, from −12 to +12 semitones. It also has presets, such as “Practice”.",
-              "The page draws the original and the processed waveforms, colored by frequency, and a live spectrum while the audio plays. The sample track is “Maple Leaf Rag” by Scott Joplin, played by the U.S. Air Force Band Strolling Strings. It is in the public domain.",
+              "Two knobs change the tempo, from 50% to 125%, and the pitch, from −12 to +12 semitones. The sound follows the knob while it moves, and presets such as “Practice” or “Giant” set both in one click.",
+              "The page draws the original and processed waveforms, colored by frequency on a five-octave scale, so a pitch shift visibly recolors the processed one. A live spectrum runs while the audio plays. The sample track is “Commercial” by Sub_Clair, used under the Pixabay Content License.",
+            ],
+          },
+          {
+            heading: "Pitch Match",
+            paragraphs: [
+              "A five-round game: hear a note, then turn the knob until yours matches it.",
+            ],
+            bullets: [
+              "Easy and Medium use the notes of the scale. Easy lets you replay the target; Medium plays it once.",
+              "Hard targets any frequency, plays it once and briefly, and scores to the cent.",
+              "It has synthesized voices, a best score per difficulty and full keyboard play.",
             ],
           },
           {
             heading: "How it works",
             bullets: [
-              "The API is an ASP.NET Core minimal API on .NET 8. It decodes the MP3 or WAV, time-stretches and pitch-shifts it with SoundTouch, and encodes the result to MP3 with LAME.",
-              "The response streams while the file is still encoding. Encoding runs in a background task that writes into a pipe, and the HTTP response reads from that pipe.",
-              "At neutral settings the original file is served as is, with range support.",
-              "The frontend is Angular 19 with Angular Material and RxJS. WaveSurfer.js draws the waveforms, colored by FFT-derived frequency, and the Web Audio AnalyserNode drives the live spectrum.",
+              "Pitch shifting runs in an AudioWorklet with a granular shifter written for this project: two overlapping grains read a circular buffer. The core is plain TypeScript, unit-tested on synthetic signals.",
+              "Tempo uses the media element’s playback rate with pitch preservation, so it changes without a request.",
+              "The spectrum, waveforms and confetti are drawn on Canvas. The app is Angular 22 with signals and zoneless change detection, and the game loads as a separate lazy chunk.",
+              "The knob is a custom accessible slider, with drag, wheel and keyboard control.",
+              "“Download HQ” is the one server feature: an ASP.NET Core minimal API on .NET 8 processes the track with SoundTouch and streams it as MP3, encoded with LAME, while it’s still encoding.",
             ],
           },
           {
@@ -313,14 +355,14 @@ export const site: Site = {
             heading: "Where music comes in",
             paragraphs: [
               "I’ve been a musician since childhood and I have a grounding in audio theory. I’ve explored modular synthesis in VCV Rack and tried writing my own modules in C++.",
-              "I’m not a DSP engineer. SoundTouch does the signal processing. What I built is the service, the streaming and the interface around it.",
+              "I’m not a DSP engineer. The live shifter is a compact granular design, and the high-quality download relies on SoundTouch.",
             ],
           },
         ],
         seo: {
-          title: "Pitch-shifter demo: tempo and pitch in real time",
+          title: "Pitch Shifter: real-time pitch and tempo in the browser",
           description:
-            "A demo that changes the tempo and pitch of a track in real time: ASP.NET Core and SoundTouch on the server, Angular and WaveSurfer.js on the page.",
+            "A real-time pitch and tempo shifter in the browser, with a live spectrum and an ear-training game: Angular, Web Audio and an optional .NET render.",
         },
       },
     ],
