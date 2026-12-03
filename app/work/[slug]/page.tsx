@@ -167,7 +167,7 @@ export default async function CasePage({ params }: { params: Promise<Params> }) 
         )}
       </article>
 
-      <nav aria-labelledby="more-work-title" className="section mt-16">
+      <section aria-labelledby="more-work-title" className="section mt-16">
         <div className="wrap">
           <h2 id="more-work-title" className="font-heading text-xl font-bold">
             {labels.moreWork}
@@ -186,7 +186,7 @@ export default async function CasePage({ params }: { params: Promise<Params> }) 
             ))}
           </ul>
         </div>
-      </nav>
+      </section>
     </Shell>
   );
 }

@@ -13,4 +13,5 @@ export const labels = {
   diagramTitle: "How the triage agent handles an alert",
   moreWork: "More work",
   externalLink: "external link",
+  pdf: "PDF",
 } as const;

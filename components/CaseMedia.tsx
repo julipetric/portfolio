@@ -20,6 +20,16 @@ export function CaseMedia({ study }: { study: CaseStudy }) {
   // A single phone sits beside the desktop window; several phones form their own row.
   const sideBySide = desktops.length > 0 && phones.length === 1;
 
+  // Several phones scroll sideways on narrow screens, so the row is a named, focusable
+  // region the keyboard can scroll. A single phone never overflows and needs neither.
+  const scrollerProps = sideBySide
+    ? {}
+    : {
+        role: "region",
+        "aria-label": `${study.title} ${labels.screenshots}`,
+        tabIndex: 0,
+      };
+
   return (
     <div
       className={
@@ -55,9 +65,7 @@ export function CaseMedia({ study }: { study: CaseStudy }) {
 
       {phones.length > 0 && (
         <div
-          role="region"
-          aria-label={`${study.title} ${labels.screenshots}`}
-          tabIndex={0}
+          {...scrollerProps}
           className={`-mx-5 overflow-x-auto px-5 pb-3 sm:-mx-8 sm:px-8 ${
             sideBySide ? "lg:mx-0 lg:overflow-visible lg:p-0" : "md:mx-0 md:overflow-visible md:p-0"
           }`}

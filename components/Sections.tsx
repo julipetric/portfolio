@@ -1,4 +1,5 @@
 import { site } from "@/content/site";
+import { DownloadLink } from "./DownloadLink";
 import { ExternalLink } from "./ExternalLink";
 import { labels } from "./labels";
 import { WorkCard } from "./WorkCard";
@@ -45,9 +46,12 @@ export function ExperienceSection() {
                   <h3 className="text-xl font-bold sm:text-2xl">
                     {item.company}
                     {item.companyNote && (
-                      <span className="ml-2 text-base font-medium text-muted">
-                        {item.companyNote}
-                      </span>
+                      <>
+                        {" "}
+                        <span className="ml-1 text-base font-medium text-muted">
+                          {item.companyNote}
+                        </span>
+                      </>
                     )}
                   </h3>
                   <p className="font-heading font-medium">{item.role}</p>
@@ -131,7 +135,7 @@ export function ContactSection() {
           <p className="mt-6">
             <a
               href={`mailto:${contact.email}`}
-              className="link break-all font-heading text-[clamp(1.5rem,6vw,2.75rem)] font-bold leading-tight tracking-tight"
+              className="link inline-block min-h-11 break-all py-1 font-heading text-[clamp(1.5rem,6vw,2.75rem)] font-bold leading-tight tracking-tight"
             >
               {contact.email}
             </a>
@@ -140,9 +144,9 @@ export function ContactSection() {
             <ExternalLink href={contact.linkedin.href} className="btn">
               {contact.linkedin.label}
             </ExternalLink>
-            <a href={contact.cv.href} download className="btn">
+            <DownloadLink href={contact.cv.href} className="btn">
               {contact.cv.label}
-            </a>
+            </DownloadLink>
           </div>
         </div>
       </div>

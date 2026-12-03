@@ -1,4 +1,5 @@
 import { site } from "@/content/site";
+import { DownloadLink } from "./DownloadLink";
 
 // `site.title` is "<name> — <role>"; the role is shown under the name.
 const role = site.title.split(" — ")[1] ?? site.title;
@@ -14,8 +15,7 @@ export function Hero() {
           id="hero-title"
           className="text-[clamp(4.25rem,19vw,11.5rem)] font-bold leading-[0.88] tracking-[-0.012em] [font-variation-settings:'wdth'_90] lg:col-span-7"
         >
-          <span className="block">{first}</span>
-          <span className="block">{rest.join(" ")}</span>
+          <span className="block">{first}</span> <span className="block">{rest.join(" ")}</span>
         </h1>
 
         <div className="lg:col-span-5 lg:pb-3">
@@ -28,9 +28,9 @@ export function Hero() {
             <a href={actions.work.href} className="btn btn-primary">
               {actions.work.label}
             </a>
-            <a href={actions.cv.href} download className="btn">
+            <DownloadLink href={actions.cv.href} className="btn">
               {actions.cv.label}
-            </a>
+            </DownloadLink>
             <a href={actions.contact.href} className="btn">
               {actions.contact.label}
             </a>

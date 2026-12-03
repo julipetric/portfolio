@@ -1,4 +1,5 @@
 import type { ReactNode } from "react";
+import { labels } from "./labels";
 
 type Props = {
   href: string;
@@ -6,12 +7,14 @@ type Props = {
   children: ReactNode;
 };
 
-// External destinations open in the same tab; the icon marks that the link leaves
-// the site. `noreferrer` also implies `noopener`.
+// External destinations open in the same tab. The icon marks visually that the link
+// leaves the site; the visually hidden text says it to assistive technology.
+// `noreferrer` also implies `noopener`.
 export function ExternalLink({ href, className, children }: Props) {
   return (
     <a href={href} rel="noopener noreferrer" className={className}>
       {children}
+      <span className="sr-only"> ({labels.externalLink})</span>
       <svg
         aria-hidden="true"
         viewBox="0 0 12 12"
