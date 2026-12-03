@@ -44,7 +44,7 @@ Constraint: a client component, or anything else that needs JavaScript, only wor
 
 ## Deploy
 
-The Vercel project is `julian-petric`; `vercel.json` sets the build command (`npm run build`) and the output directory (`out`). Deploy to production from this directory with:
+The Vercel project is `julian-petric`; `vercel.json` sets the build command to `npm run build`. Deploy to production from this directory with:
 
 ```bash
 vercel --prod
