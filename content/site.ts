@@ -418,9 +418,9 @@ export const site: Site = {
   about: {
     heading: "About",
     paragraphs: [
-      "I’m a full-stack engineer. I like taking a product end to end and talking to the people who use it.",
-      "I’ve been a musician since childhood and I have a grounding in audio theory. I’ve explored modular synthesis in VCV Rack.",
-      "I run and lift, and I trained for the Buenos Aires Marathon with Runna. I also play Dota 2.",
+      "I’m a full-stack engineer and I work best owning a product end to end: shaping it with the people who use it, building it and keeping it running in production.",
+      "I’m looking for a fully remote role close to users and customers: full-stack product work, or a forward-deployed role where I connect software, and lately AI agents, to a team’s real systems.",
+      "I’ve been a musician since childhood, with a grounding in audio theory, so music and audio products are a natural fit for me.",
     ],
   },
 
