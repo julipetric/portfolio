@@ -36,9 +36,15 @@ Each case study is its own route, `/work/<slug>`, rather than a section or modal
 
 Other generated files: `sitemap.xml`, `robots.txt`, `icon.svg`, and the Open Graph images.
 
+## No client JavaScript
+
+The exported pages ship no JavaScript. `npm run build` runs `next build` and then `scripts/strip-client-js.mjs`, which removes every `<script>` (except JSON-LD) and script preload hint from `out/**/*.html` and deletes the RSC payload and JS chunks. The site has no client components and nothing on it needs scripting, so the React runtime would only add main-thread blocking time on mobile.
+
+Constraint: a client component, or anything else that needs JavaScript, only works after the strip step is removed from the `build` script in `package.json`.
+
 ## Deploy
 
-The Vercel project is `julian-petric`. Deploy to production from this directory with:
+The Vercel project is `julian-petric`; `vercel.json` sets the build command (`npm run build`) and the output directory (`out`). Deploy to production from this directory with:
 
 ```bash
 vercel --prod
