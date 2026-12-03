@@ -206,6 +206,15 @@ export const site: Site = {
             ],
           },
           {
+            heading: "Where the model decides, and where it doesn’t",
+            paragraphs: [
+              "A language model is probabilistic, so I kept its judgment to the part that needed it. Investigating an alert varied a lot, even when the cause was one of a few known errors. Gathering that evidence is where the agent earned its place.",
+              "The diagnosis was tied to explicit business rules: for each known error, the data and evidence that identify it, and how it is fixed. The agent had to match what it found against those rules instead of reasoning freely.",
+              "The action left no room to improvise: one fixed, repeat-safe fix, validated by an engineer.",
+              "What I’d do next: move that rule matching out of the agent’s instructions and into code, so the same evidence always gives the same diagnosis. The model would still gather the evidence; the rules would make the call.",
+            ],
+          },
+          {
             heading: "Result",
             paragraphs: [
               "Response time per alert went from about 30 minutes to about 5. The response time was logged for each alert.",
