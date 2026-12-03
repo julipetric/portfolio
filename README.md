@@ -2,7 +2,7 @@
 
 Personal portfolio of Julián Petric, a full-stack engineer: a one-page site with a hero, selected work, experience, skills and contact, plus one page per case study. It is a Next.js 16 static export styled with Tailwind 4, with no analytics and no client-side data fetching.
 
-Live: https://julian-petric.vercel.app
+Live: https://www.julianpetric.dev
 
 ## Run locally
 

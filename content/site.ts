@@ -6,7 +6,7 @@
 import type { Site } from "./types";
 
 export const site: Site = {
-  url: "https://julian-petric.vercel.app",
+  url: "https://www.julianpetric.dev",
   name: "Julián Petric",
   title: "Julián Petric — Full-Stack Engineer",
   description:
