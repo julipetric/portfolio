@@ -138,12 +138,6 @@ export const site: Site = {
               "Releases are tagged, with backport PRs.",
             ],
           },
-          {
-            heading: "Decision: Uruguay",
-            paragraphs: [
-              "Casabor has no legal entity in Uruguay. For the 2026–27 summer season, those experiences are booked in the app without payment, and the diner pays the chef directly.",
-            ],
-          },
         ],
         seo: {
           title: "Casabor: chef-hosted dining experiences",
