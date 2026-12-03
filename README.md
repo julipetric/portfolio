@@ -38,11 +38,13 @@ Other generated files: `sitemap.xml`, `robots.txt`, `icon.svg`, and the Open Gra
 
 ## Deploy
 
-The Vercel project `julian-petric` is connected to this GitHub repository, so every push to `main` deploys to production. To deploy by hand from this directory:
+The Vercel project is `julian-petric`. Deploy to production from this directory with:
 
 ```bash
 vercel --prod
 ```
+
+To deploy on every push to `main`, connect the repository under the project's Settings, then Git (requires the Vercel GitHub app to have access to `julipetric/portfolio`).
 
 ## Custom domain
 
