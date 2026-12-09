@@ -57,9 +57,9 @@ export const site: Site = {
           "Playwright",
         ],
         metrics: [
-          { value: "34", label: "paid events" },
-          { value: "325+", label: "diners" },
-          { value: "15", label: "chefs" },
+          { value: "40", label: "paid events" },
+          { value: "350+", label: "diners" },
+          { value: "25", label: "chefs" },
         ],
         metricsAsOf: "As of November 2026",
         primaryLink: { label: "Visit casaborapp.com", href: "https://casaborapp.com" },
