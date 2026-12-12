@@ -1,6 +1,6 @@
 # Julián Petric — portfolio
 
-Personal portfolio of Julián Petric, a full-stack engineer: a one-page site with a hero, selected work, experience, skills and contact, plus one page per case study. It is a Next.js 16 static export styled with Tailwind 4, with no analytics and no client-side data fetching.
+Personal portfolio of Julián Petric, a full-stack engineer: a one-page site with a hero, selected work, experience, skills and contact, plus one page per case study. It is a Next.js 16 static export styled with Tailwind 4, with Vercel Web Analytics as its only script and no client-side data fetching.
 
 Live: https://www.julianpetric.dev
 
@@ -38,7 +38,9 @@ Other generated files: `sitemap.xml`, `robots.txt`, `icon.svg`, and the Open Gra
 
 ## No client JavaScript
 
-The exported pages ship no JavaScript. `npm run build` runs `next build` and then `scripts/strip-client-js.mjs`, which removes every `<script>` (except JSON-LD) and script preload hint from `out/**/*.html` and deletes the RSC payload and JS chunks. The site has no client components and nothing on it needs scripting, so the React runtime would only add main-thread blocking time on mobile.
+The exported pages ship no framework JavaScript. `npm run build` runs `next build` and then `scripts/strip-client-js.mjs`, which removes every `<script>` (except JSON-LD) and script preload hint from `out/**/*.html` and deletes the RSC payload and JS chunks. The site has no client components and nothing on it needs scripting, so the React runtime would only add main-thread blocking time on mobile.
+
+The one script left is Vercel Web Analytics. The same step bundles `scripts/analytics-entry.mjs` (which calls `inject` from `@vercel/analytics`) with esbuild into `out/analytics.<hash>.js`, which contains no React, and adds one deferred `<script>` for it to the `<head>` of every page. At runtime it loads `/_vercel/insights/script.js`, which Vercel serves once Web Analytics is enabled for the project. `NEXT_PUBLIC_VERCEL_OBSERVABILITY_BASEPATH` and `NEXT_PUBLIC_VERCEL_OBSERVABILITY_CLIENT_CONFIG`, when set at build time, are inlined into the bundle.
 
 Constraint: a client component, or anything else that needs JavaScript, only works after the strip step is removed from the `build` script in `package.json`.
 
