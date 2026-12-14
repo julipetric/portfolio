@@ -3,7 +3,8 @@
 // request time, so every size the pages reference is generated here.
 //
 // Rules:
-// - The slug comes from the file prefix: casabor-* -> casabor, pitch-* -> pitch-shifter.
+// - The slug comes from the file prefix: casabor-* -> casabor,
+//   blue-* -> blue-ledger, pitch-* -> pitch-shifter.
 // - Mobile shots (780 px wide) -> 390 and 780; desktop shots (1440 px) -> 720 and 1440.
 //   Height scales proportionally; images are never enlarged.
 // - Metadata is dropped (sharp only copies it when asked to).
@@ -18,7 +19,7 @@ const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const srcDir = path.join(root, "assets", "screenshots");
 const outRoot = path.join(root, "public", "work");
 
-const SLUGS = { casabor: "casabor", pitch: "pitch-shifter" };
+const SLUGS = { casabor: "casabor", blue: "blue-ledger", pitch: "pitch-shifter" };
 const WIDTHS = { mobile: [390, 780], desktop: [720, 1440] };
 const AVIF = { quality: 50, effort: 5 };
 const WEBP = { quality: 75 };

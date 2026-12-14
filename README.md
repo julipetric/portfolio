@@ -22,7 +22,7 @@ npm run images     # regenerate responsive AVIF/WebP screenshots
 All user-facing text, numbers and links live in `content/site.ts`, typed by `content/types.ts`. Components only render what that object contains.
 
 - **Change a number or link:** edit the value in `content/site.ts`. The type checker flags missing or misspelled fields.
-- **Add a screenshot:** put a PNG in `assets/screenshots/` named `<slug-prefix>-<mobile|desktop>-<n>.png` (`casabor-*` goes to `casabor`, `pitch-*` to `pitch-shifter`). Mobile sources are 780×1688, desktop sources 1440×900. Run `npm run images`, which writes `-<width>.avif` and `-<width>.webp` files into `public/work/<slug>/`. Then add a `Shot` entry with `alt` text to the case in `content/site.ts`.
+- **Add a screenshot:** put a PNG in `assets/screenshots/` named `<slug-prefix>-<mobile|desktop>-<n>.png` (`casabor-*` goes to `casabor`, `blue-*` to `blue-ledger`, `pitch-*` to `pitch-shifter`). Mobile sources are 780×1688, desktop sources 1440×900. Run `npm run images`, which writes `-<width>.avif` and `-<width>.webp` files into `public/work/<slug>/`. Then add a `Shot` entry with `alt` text to the case in `content/site.ts`.
 - **Replace the CV:** overwrite `public/cv.pdf`. It is served at `/cv.pdf`.
 - **Edit a case study:** change the matching entry in `work.cases` in `content/site.ts`. The order of that array is the display order.
 

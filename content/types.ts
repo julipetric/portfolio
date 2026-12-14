@@ -32,7 +32,7 @@ export type CaseSection = {
   bullets?: string[];
 };
 
-export type CaseSlug = "casabor" | "triage-agent" | "pitch-shifter";
+export type CaseSlug = "casabor" | "triage-agent" | "blue-ledger" | "pitch-shifter";
 
 export type CaseStudy = {
   slug: CaseSlug;

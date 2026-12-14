@@ -25,7 +25,7 @@ export const site: Site = {
 
   work: {
     heading: "Selected work",
-    intro: "Three pieces of work, each with what I built and the decisions behind it.",
+    intro: "Four projects, each with what I built and the decisions behind it.",
     cases: [
       {
         slug: "casabor",
@@ -225,6 +225,145 @@ export const site: Site = {
       },
 
       {
+        slug: "blue-ledger",
+        kind: "Live demo · Open source",
+        title: "Blue Ledger",
+        summary:
+          "A multi-currency investment tracker you talk to. An AI assistant drafts each accounting entry, an engine checks it, and nothing is saved until you press Record.",
+        role: "Designed and built it end to end",
+        period: "December 2026",
+        stack: [
+          "SvelteKit 2 + Svelte 5",
+          "ECharts",
+          "FastAPI",
+          "Python 3.12",
+          "beancount",
+          "Claude API",
+          "Server-Sent Events",
+          "Supabase (Postgres, Auth)",
+          "Row-level security",
+          "AES-256-GCM",
+          "Upstash Redis",
+          "Vercel",
+          "GitHub Actions",
+          "pytest",
+        ],
+        primaryLink: { label: "Open the demo", href: "https://blue-ledger-rose.vercel.app" },
+        secondaryLinks: [
+          {
+            label: "Code on GitHub",
+            href: "https://github.com/julipetric/blue-ledger",
+          },
+          {
+            label: "Article: an LLM and a ledger",
+            href: "https://github.com/julipetric/blue-ledger/blob/main/docs/articles/llm-and-the-ledger.md",
+          },
+        ],
+        linkNote:
+          "No account needed. To talk to the assistant, choose “Try it without an account” on the sign-in page: it opens a temporary portfolio with fictional data.",
+        shots: [
+          {
+            file: "blue-desktop-1",
+            alt: "Dashboard on desktop: one portfolio worth $49,398.62, €48,687.78 or $43,740.80 in dollars of January 2023, above a chart against US inflation.",
+            width: 1440,
+            height: 900,
+            device: "desktop",
+            caption: "One portfolio, valued in three currencies at once",
+          },
+          {
+            file: "blue-desktop-2",
+            alt: "The assistant on desktop: the message “I bought 10 WRLD on Alpha today” and a card with date, price and total, and the buttons Record and Discard.",
+            width: 1440,
+            height: 900,
+            device: "desktop",
+            caption: "The assistant proposes, the person records",
+          },
+          {
+            file: "blue-mobile-1",
+            alt: "The confirm card on a phone: Buy 10 WRLD on Alpha, date, price, total, the accounting entry under “Technical detail”, and Record and Discard.",
+            width: 780,
+            height: 1688,
+            device: "mobile",
+            caption: "The confirm card, with the entry behind it",
+          },
+          {
+            file: "blue-mobile-2",
+            alt: "Dashboard on a phone: three stacked cards with the value of the portfolio in US dollars, in euros and in dollars of January 2023.",
+            width: 780,
+            height: 1688,
+            device: "mobile",
+            caption: "Dashboard",
+          },
+          {
+            file: "blue-mobile-3",
+            alt: "Goals on a phone: an emergency fund already reached and a home deposit at $6,842 of $25,000, estimated at about 23 months.",
+            width: 780,
+            height: 1688,
+            device: "mobile",
+            caption: "Savings goals",
+          },
+        ],
+        sections: [
+          {
+            heading: "The problem",
+            paragraphs: [
+              "A portfolio held in several currencies has no single answer to “am I up?”. A gain in pesos can be a loss in dollars, or a loss after inflation.",
+              "Blue Ledger values the same holdings in every currency you choose, at once, inflation-adjusted ones included. It also tracks savings goals and warns when the portfolio drifts from its plan. The repository ships a preset for Argentina, with its two market dollar rates and inflation-adjusted pesos.",
+            ],
+          },
+          {
+            heading: "An assistant that can’t write",
+            paragraphs: [
+              "You tell the assistant what you bought or sold. In a ledger, a wrong entry that looks right does more damage than an error, because every later number is computed from it. So the model has no way to write.",
+            ],
+            bullets: [
+              "The model drafts an entry. The accounting engine loads the whole book with the draft in it and rejects anything that doesn’t load, balance and price.",
+              "The card you confirm is built by the engine from the entry itself, never from the model’s words. Anything unusual in the entry is listed line by line.",
+              "Record is a separate route. It writes at most once, and refuses if the book changed since the card was shown.",
+            ],
+          },
+          {
+            heading: "The plan I reversed",
+            paragraphs: [
+              "An early version of the service was zero-knowledge: books were encrypted in the browser, the Python engine ran there on WebAssembly, and the server stored only ciphertext. It worked, and I merged it.",
+              "Then the assistant became the center of the product. Without a server that could read the book, people would have had to paste their own API key, and the record of what was sent to the model would have depended on what the browser reported.",
+              "I dropped zero-knowledge and moved the assistant to the server. The commit that took the engine and the encryption out of the browser deleted 5,290 lines. The trade-off is explicit in the docs: the service holds the keys, so encryption protects database copies, not data from the operator.",
+            ],
+          },
+          {
+            heading: "Trust as part of the product",
+            bullets: [
+              "Each person’s data is encrypted with their own key and isolated by row-level security in Postgres.",
+              "The assistant is off until the person agrees to a list of what is sent to the model. An activity page shows what each request carried.",
+              "A smaller model screens every message for scope and manipulation before the assistant sees it.",
+              "Daily quotas and a global spend cap fail closed: if a check can’t run, the request is refused.",
+              "Chat retention, export and account deletion are in the person’s hands.",
+            ],
+          },
+          {
+            heading: "Measuring the assistant",
+            paragraphs: [
+              "An eval set runs the assistant and its guard against the demo book with the real API. The run of December 10, 2026 covered 29 cases and passed 24, with all 12 guard verdicts as expected, for $0.78.",
+              "Two of the five failures were mistakes in my grader, which looked for text no correct entry could contain. I fixed those cases and haven’t re-run the set since. Each case ran once, so this is a small sample, not a failure rate.",
+            ],
+          },
+          {
+            heading: "How I built it",
+            paragraphs: [
+              "I worked with coding agents and spec-driven development. Each large change started as a design document with its goals, its limits and the alternatives considered, then a plan, then code. The repository keeps the designs I dropped, marked as superseded.",
+            ],
+          },
+        ],
+        lesson:
+          "The useful question wasn’t how to make the model always right. It was what happens to the ledger when it’s wrong.",
+        seo: {
+          title: "Blue Ledger: an AI assistant for a multi-currency ledger",
+          description:
+            "Case study of Blue Ledger, an investment tracker where an AI assistant drafts accounting entries, an engine validates them and the person confirms.",
+        },
+      },
+
+      {
         slug: "pitch-shifter",
         kind: "Demo",
         title: "Pitch Shifter",
@@ -417,7 +556,9 @@ export const site: Site = {
           "Node.js",
           "Next.js",
           "Angular",
+          "SvelteKit",
           "Fastify",
+          "FastAPI",
           ".NET (C#)",
           "Python",
         ],
@@ -447,12 +588,13 @@ export const site: Site = {
       },
       {
         name: "Testing",
-        items: ["Jest", "Playwright", "Detox"],
+        items: ["Jest", "Playwright", "Detox", "pytest"],
       },
       {
         name: "AI",
         items: [
           "Agents with tool calling connected to real systems",
+          "Guardrails and evals for LLM features",
           "Daily work with coding agents",
           "Spec-driven development",
         ],

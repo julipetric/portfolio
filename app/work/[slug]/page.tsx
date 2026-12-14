@@ -175,7 +175,7 @@ export default async function CasePage({ params }: { params: Promise<Params> }) 
           <h2 id="more-work-title" className="font-heading text-xl font-bold">
             {labels.moreWork}
           </h2>
-          <ul className="mt-6 grid gap-6 md:grid-cols-2">
+          <ul className="mt-6 grid gap-6 lg:grid-cols-3">
             {others.map((other) => (
               <li key={other.slug} className="relative rounded-2xl bg-surface p-6 sm:p-8">
                 <p className="font-heading text-sm font-medium text-muted">{other.kind}</p>
